@@ -24,6 +24,7 @@ const LINKS = {
   kaiNbHtml: DOC("kai-2026-reproduction.html"),
   kaiNb: DOC("kai-2026-reproduction.ipynb"),
   findsCert: DOC("finds-lab-certificate.pdf"),
+  valReport: DOC("valuation-report.pdf"),
 };
 // 수료증 이미지: public/certs/ 에 파일을 넣으면 자동으로 "수료증 보기" 버튼이 생깁니다
 const CERT = (f) => `${import.meta.env.BASE_URL}certs/${f}`;
@@ -45,6 +46,7 @@ const gpa = [
   { term: "2-1", v: 4.39 },
   { term: "2-2", v: 4.5 },
   { term: "3-1", v: 4.41 },
+  { term: "3-2", v: 4.5 },
   { term: "계절", v: 4.5 },
 ];
 
@@ -70,7 +72,7 @@ const milestones = [
 ];
 
 const projects = [
-  { year: "2026.11.27 ~ 12.18 · 가천대 P-실무 프로젝트", title: "기업가치분석 프로젝트", tag: "전체 3등 · 장학금", desc: "회사의 가치 지표가 주가와 정말 이어지는지를, AI 모델로 종목을 고르는 모의투자로 확인한 2인 팀 프로젝트(조장). 규칙은 개발 구간에서만 정해 12월 8일에 동결했고, 그 뒤 구간의 결과는 한계까지 그대로 적었습니다.", links: [["자세히 보기", "#valuation"]] },
+  { year: "2026.11.27 ~ 12.18 · 가천대 P-실무 프로젝트", title: "기업가치분석 프로젝트", tag: "전체 3등 · 장학금", desc: "회사의 가치 지표가 주가와 정말 이어지는지를, AI 모델로 종목을 고르는 모의투자로 확인한 2인 팀 프로젝트(조장). 규칙은 개발 구간에서만 정해 12월 8일에 동결했고, 그 뒤 구간의 결과는 한계까지 그대로 적었습니다.", links: [["자세히 보기", "#valuation"], ["보고서 PDF", LINKS.valReport]] },
   { year: "2026 · KAI 항공우주논문상 (SW 분야)", title: "AI 기반 품질위험 회피형 홀로닉 자율제조 시스템", tag: "심사중", desc: "항공기 구조물 무인 가공공장을 대상으로, 기존 홀로닉 실행체계에 품질위험 예측 → 요인별 대응 → 사전 검증 → 실패 시 복구를 잇는 예측–설명–대응 폐루프 지능 계층을 설계하고 시뮬레이션으로 검증. 고위험 조건에서 예방 교체 규칙 대비 이상률 2.3~3.1%p·공구 교체 약 12% 감소, 예측기는 공개 밀링 데이터로 AUC 0.89(구간)·0.79(실험) 확인, 장애 주입 SIL 시험으로 복구 동작 검증. 논문 전 과정을 재현하는 노트북(109 cells, 실행 결과·해석 포함)을 함께 공개합니다.", links: [["논문 PDF", LINKS.kaiPdf], ["재현 노트북 보기", LINKS.kaiNbHtml], ["ipynb 다운로드", LINKS.kaiNb], ["공모전 안내", LINKS.kai]] },
   { year: "2026", title: "TeacherGuard 티쳐가드", desc: "교사를 학부모 갑질로부터 보호하는 AI 플랫폼. 7유형 실시간 탐지, 증거 보관, 신고서 자동 생성. Streamlit 배포.", links: [["GitHub", LINKS.teacherguard], ["배포 앱", LINKS.teacherguardApp], ["정리 문서 PDF", LINKS.tgPdf]] },
   { year: "2026", title: "ESG-DART 텍스트 분석", desc: "Kiwi·SBERT로 공시 텍스트를 정량화하고 KCGS 등급과의 연관성을 회귀로 8개 가설 검증.", links: [["GitHub", LINKS.esg]] },
@@ -96,7 +98,7 @@ const goals = [
 // [제목, 연도, 링크들?]
 const awards = {
   "공모전·수상": [
-    ["P-실무 프로젝트 「기업가치분석」 — 전체 3등 · 장학금", "2026", [["자세히 보기", "#valuation"]], "가천대 금융·빅데이터학부 · 3팀 조장 · 외부 전문가 심사"],
+    ["P-실무 프로젝트 「기업가치분석」 — 전체 3등 · 장학금", "2026", [["자세히 보기", "#valuation"], ["보고서 PDF", LINKS.valReport]], "가천대 금융·빅데이터학부 · 3팀 조장 · 외부 전문가 심사"],
     ["꿈꾸는 기업메이커 SGCC — 우수상", "2026", [["사이트", LINKS.sgccSite], ["GitHub", LINKS.sgcc]]],
     ["KAI 항공우주논문상 — 심사중", "2026", [["공모전 안내", LINKS.kai]]],
     ["티쳐가드 — 교육부·KERIS, 미수상", "2026", [["GitHub", LINKS.teacherguard], ["배포 앱", LINKS.teacherguardApp]]],
@@ -303,7 +305,7 @@ function Home({ go }) {
       </div>
 
       <div className="log">
-        <div><div className="n">4.37<small>/ 4.5</small></div><div className="l">전체 평점, 최고 4.5</div></div>
+        <div><div className="n">4.38<small>/ 4.5</small></div><div className="l">전체 평점, 최고 4.5</div></div>
         <div><div className="n">2<small>편</small></div><div className="l">KCI 등재 논문</div></div>
         <div><div className="n">9<small>개</small></div><div className="l">프로젝트</div></div>
         <div><div className="n">2<small>회</small></div><div className="l">공모전 우수상</div></div>
@@ -319,7 +321,7 @@ function About({ go }) {
       <h2>소개</h2>
       <p className="lead">Python·SQL 분석 프로젝트, 공모전, 금융 연구인턴을 거치며 전처리부터 모델링·해석·배포까지 직접 수행했습니다. 팀장·CEO로 프로젝트를 이끈 경험이 있습니다.</p>
       <div className="stats">
-        <div><div className="n">4.37</div><div className="l">전체 평점 / 4.5</div></div>
+        <div><div className="n">4.38</div><div className="l">전체 평점 / 4.5</div></div>
         <div><div className="n">2</div><div className="l">KCI 등재 논문</div></div>
         <div><div className="n">9</div><div className="l">프로젝트</div></div>
       </div>
@@ -526,11 +528,11 @@ function Valuation({ go }) {
 
       <h3>결과물</h3>
       <div className="cards">
-        <div className="card"><div className="y">보고서</div><h3>최종 보고서 (54쪽)</h3><p>분석 과정, 결과, 해석, 한계를 모두 담았습니다.</p></div>
+        <div className="card"><div className="y">보고서</div><h3>최종 보고서 (54쪽)</h3><p>분석 과정, 결과, 해석, 한계를 모두 담았습니다.</p><div className="links"><a href={LINKS.valReport} target="_blank" rel="noreferrer">보고서 PDF</a></div></div>
         <div className="card"><div className="y">발표</div><h3>발표자료와 발표 대본</h3><p>12월 18일 최종 발표에 쓴 자료입니다.</p></div>
         <div className="card wide"><div className="y">재현 노트북</div><h3>원자료부터 최종 결과까지 다시 계산하는 노트북</h3><p>자료 정리 → 변수 → 모델 학습 → 종목 선정 → 계좌 계산을 한 번에 실행합니다(Colab, 129분). 수업 제공 가격·재무 자료는 외부 사용이 제한돼 있어, 노트북과 데이터는 이 페이지에 싣지 않았습니다.</p></div>
       </div>
-      <p className="note">보고서와 발표자료는 요청하시면 보내드립니다. ({profile.email})</p>
+      <p className="note">발표자료와 발표 대본은 요청하시면 보내드립니다. ({profile.email})</p>
 
       <h3>사용 도구</h3>
       <p>Python, Google Colab, pandas, scikit-learn, OpenDART API, KRX, ECOS, 빅카인즈, AI(Claude, ChatGPT)</p>
