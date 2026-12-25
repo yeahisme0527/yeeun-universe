@@ -201,3 +201,18 @@ button { font: inherit; color: inherit; }
   .bg i { animation: none; }
   html { scroll-behavior: auto; }
 }
+
+/* ---------- long-form project page ---------- */
+.doc h3 { font-size: 1.15rem; font-weight: 700; color: var(--accent); margin-top: 34px; }
+.doc .cards h3 { color: var(--ink); margin-top: 4px; font-size: 1.06rem; }
+.doc > p { color: #c9d1ec; margin-top: 10px; max-width: 68ch; font-size: .96rem; }
+.doc .lead { color: var(--muted); }
+.doc .note { color: var(--muted); font-size: .86rem; border-left: 2px solid var(--line); padding-left: 12px; }
+.doc .ul { margin: 10px 0 0 20px; color: #c9d1ec; font-size: .96rem; max-width: 70ch; }
+.doc .ul li { margin-top: 7px; }
+.doc .ul b { color: var(--ink); }
+.doc .meta { list-style: none; margin-top: 18px; border-top: 1px solid var(--line); }
+.doc .meta li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: .92rem; color: #c9d1ec; }
+.doc .meta b { color: var(--muted); font-weight: 600; }
+.doc .stats .n { font-size: 1.6rem; }
+.doc .stats .l { line-height: 1.5; }

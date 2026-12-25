@@ -70,6 +70,7 @@ const milestones = [
 ];
 
 const projects = [
+  { year: "2026.11.27 ~ 12.18 · 가천대 P-실무 프로젝트", title: "기업가치분석 프로젝트", tag: "전체 3등 · 장학금", desc: "회사의 가치 지표가 주가와 정말 이어지는지를, AI 모델로 종목을 고르는 모의투자로 확인한 2인 팀 프로젝트(조장). 규칙은 개발 구간에서만 정해 12월 8일에 동결했고, 그 뒤 구간의 결과는 한계까지 그대로 적었습니다.", links: [["자세히 보기", "#valuation"]] },
   { year: "2026 · KAI 항공우주논문상 (SW 분야)", title: "AI 기반 품질위험 회피형 홀로닉 자율제조 시스템", tag: "심사중", desc: "항공기 구조물 무인 가공공장을 대상으로, 기존 홀로닉 실행체계에 품질위험 예측 → 요인별 대응 → 사전 검증 → 실패 시 복구를 잇는 예측–설명–대응 폐루프 지능 계층을 설계하고 시뮬레이션으로 검증. 고위험 조건에서 예방 교체 규칙 대비 이상률 2.3~3.1%p·공구 교체 약 12% 감소, 예측기는 공개 밀링 데이터로 AUC 0.89(구간)·0.79(실험) 확인, 장애 주입 SIL 시험으로 복구 동작 검증. 논문 전 과정을 재현하는 노트북(109 cells, 실행 결과·해석 포함)을 함께 공개합니다.", links: [["논문 PDF", LINKS.kaiPdf], ["재현 노트북 보기", LINKS.kaiNbHtml], ["ipynb 다운로드", LINKS.kaiNb], ["공모전 안내", LINKS.kai]] },
   { year: "2026", title: "TeacherGuard 티쳐가드", desc: "교사를 학부모 갑질로부터 보호하는 AI 플랫폼. 7유형 실시간 탐지, 증거 보관, 신고서 자동 생성. Streamlit 배포.", links: [["GitHub", LINKS.teacherguard], ["배포 앱", LINKS.teacherguardApp], ["정리 문서 PDF", LINKS.tgPdf]] },
   { year: "2026", title: "ESG-DART 텍스트 분석", desc: "Kiwi·SBERT로 공시 텍스트를 정량화하고 KCGS 등급과의 연관성을 회귀로 8개 가설 검증.", links: [["GitHub", LINKS.esg]] },
@@ -95,6 +96,7 @@ const goals = [
 // [제목, 연도, 링크들?]
 const awards = {
   "공모전·수상": [
+    ["P-실무 프로젝트 「기업가치분석」 — 전체 3등 · 장학금", "2026", [["자세히 보기", "#valuation"]], "가천대 금융·빅데이터학부 · 3팀 조장 · 외부 전문가 심사"],
     ["꿈꾸는 기업메이커 SGCC — 우수상", "2026", [["사이트", LINKS.sgccSite], ["GitHub", LINKS.sgcc]]],
     ["KAI 항공우주논문상 — 심사중", "2026", [["공모전 안내", LINKS.kai]]],
     ["티쳐가드 — 교육부·KERIS, 미수상", "2026", [["GitHub", LINKS.teacherguard], ["배포 앱", LINKS.teacherguardApp]]],
@@ -243,7 +245,7 @@ function Home({ go }) {
                 {s.links && s.links.length > 0 && (
                   <div className="tip-links" onClick={(e) => e.stopPropagation()}>
                     {s.links.map(([label, href]) => (
-                      <a key={href} href={href} target={href.startsWith("mailto:") ? undefined : "_blank"} rel="noreferrer">{label}</a>
+                      <a key={href} href={href} target={href.startsWith("mailto:") || href.startsWith("#") ? undefined : "_blank"} rel="noreferrer">{label}</a>
                     ))}
                   </div>
                 )}
@@ -358,7 +360,7 @@ function Cards({ items }) {
           {p.links && p.links.length > 0 && (
             <div className="links">
               {p.links.map(([label, href]) => (
-                <a key={href} href={href} target="_blank" rel="noreferrer">{label}</a>
+                <a key={href} href={href} target={href.startsWith("#") ? undefined : "_blank"} rel="noreferrer">{label}</a>
               ))}
             </div>
           )}
@@ -424,7 +426,7 @@ function Awards({ go }) {
                     {links && links.length > 0 && (
                       <div className="mini-links">
                         {links.map(([label, href]) => (
-                          <a key={href} href={href} target="_blank" rel="noreferrer">{label}</a>
+                          <a key={href} href={href} target={href.startsWith("#") ? undefined : "_blank"} rel="noreferrer">{label}</a>
                         ))}
                       </div>
                     )}
@@ -456,7 +458,88 @@ function Contact({ go }) {
   );
 }
 
-const PAGES = { home: Home, about: About, projects: Projects, research: Research, goals: Goals, awards: Awards, contact: Contact };
+function Valuation({ go }) {
+  return (
+    <div className="landed doc">
+      <button className="back" onClick={() => go("projects")}>프로젝트로 돌아가기</button>
+      <h2>기업가치분석 프로젝트<span className="tag">전체 3등 · 장학금</span></h2>
+      <p className="lead">회사의 가치 지표가 주가와 정말 이어지는지를, AI 모델로 종목을 고르는 모의투자로 확인한 팀 프로젝트입니다.</p>
+      <ul className="meta">
+        <li><b>과목</b>가천대 금융·빅데이터학부 「기업가치분석」 팀 프로젝트 (P-실무)</li>
+        <li><b>주제</b>기업가치가 주가에 미치는 영향 분석 — 인공지능 활용 주가 예측을 통한 검증</li>
+        <li><b>기간</b>2026년 11월 27일 ~ 12월 18일 (12/17 최종 제출, 12/18 발표)</li>
+        <li><b>팀</b>3팀, 2명 — 황예은(조장), 방채원(조원)</li>
+        <li><b>평가</b>외부 전문가 심사 (전 증권사 팀장, 회계사, 파이낸스 교수, 데이터 회사 대표)</li>
+      </ul>
+
+      <div className="stats">
+        <div><div className="n">3등</div><div className="l">전체 3등, 장학금 수상</div></div>
+        <div><div className="n">1.49억 원</div><div className="l">테스트 구간(2024~2026) 결과. 1억 원 시작, 규칙 동결 뒤 한 번만 실행</div></div>
+        <div><div className="n">129분</div><div className="l">원자료부터 최종 결과까지 다시 계산하는 재현 노트북 실행 시간 (Colab)</div></div>
+      </div>
+
+      <h3>문제와 목표</h3>
+      <p>"좋은 회사의 주가가 더 오른다"는 말이 실제 자료에서도 맞는지 확인하고 싶었습니다. 그래서 회사의 재무 정보로 AI 모델이 종목을 고르게 하고, 그 종목을 실제로 샀다면 계좌가 어떻게 됐을지 계산했습니다.</p>
+      <p>목표는 수익률을 높게 보이게 하는 것이 아니라 믿을 수 있는 숫자를 내는 것이었습니다. 그날 투자자가 실제로 알 수 있었던 정보만 쓰고, 규칙을 먼저 정한 뒤에 뒤 구간의 결과를 보는 방식으로 설계했습니다.</p>
+
+      <h3>내가 한 일</h3>
+      <ul className="ul">
+        <li>프로젝트 전체 계획과 일정 조정 (조장)</li>
+        <li>외부 자료 수집: OpenDART(공시 접수일, 현금흐름표), KIND(상장일), 한국거래소(과거 업종, 투자자별 수급, 지수), 한국은행 ECOS(금리, 환율), 빅카인즈(경제 뉴스 제목)</li>
+        <li>외부 정보 실험 세 가지: 뉴스 감성 신호(채택하지 않음), 실적 변화 신호(기준을 통과하지 못함), 현금흐름 신호(통과해 최종 전략에 사용)</li>
+        <li>팀원의 내부 전략과 외부 신호를 합친 최종 전략의 계좌 계산과 평가</li>
+        <li>원자료부터 최종 결과까지 한 번에 다시 계산하는 재현 노트북 작성과 실행 (Colab, 129분)</li>
+        <li>보고서(54쪽)와 발표자료 제작, 최종 제출</li>
+      </ul>
+      <p className="note">팀원 방채원은 내부 전략(변수, 모델, 종목 선정)의 설계와 계산 코드, 발표와 질의응답을 맡았습니다. 아래 과정 가운데 변수·모델·종목 선정은 팀원의 작업입니다.</p>
+
+      <h3>진행 과정</h3>
+      <ol className="ul">
+        <li><b>자료 수집</b> — 수업 제공 가격·재무 자료에 더해, 공시 접수일과 과거 업종처럼 "그때 알 수 있었던 정보"를 가리는 데 필요한 외부 자료를 받았습니다.</li>
+        <li><b>전처리</b> — 상장 전 장외 가격과 스팩 기간을 뺐습니다. 재무 숫자는 DART 최초 공시 접수일의 다음 거래일부터 썼고, 업종도 그 시점의 업종을 썼습니다.</li>
+        <li><b>실험</b> — 변수 140개를 미리 등록하고, 해마다 그 전까지의 자료로만 학습하는 시계열 교차검증으로 그래디언트 부스팅 등 여러 모델을 비교했습니다(팀원). 외부 신호는 수익률을 보기 전에 통과 기준을 적어 두고, 넘지 못한 신호는 쓰지 않았습니다.</li>
+        <li><b>동결</b> — 규칙은 개발 구간(2014~2020)에서만 정하고 12월 8일에 문서로 동결했습니다. 최종 전략은 ① 재무 점수 하위 20% 제외 → ② 부스팅 모델(외국인 수급 상호작용 포함)로 상위 20종목 → ③ 현금흐름 신호가 가장 나쁜 묶음은 건너뜀 → ④ 외국인이 60일 순매수이면 주식 비중을 70%로 줄임, 의 순서입니다.</li>
+        <li><b>검증·테스트</b> — 동결한 뒤 검증 구간(2021~2023)과 테스트 구간(2024~2026)을 실행했고, 결과를 보고 규칙을 바꾸지 않았습니다. 검증 구간은 입력 파일의 누락을 바로잡아 한 번 더 실행했고(두 번째가 공식 결과), 테스트 구간은 한 번 실행했습니다.</li>
+        <li><b>재현</b> — 제출 전에 원자료부터 전 과정을 한 번에 다시 계산해, 같은 결과가 나오는지 확인했습니다.</li>
+      </ol>
+
+      <h3>결과와 해석</h3>
+      <p>구간마다 1억 원으로 새로 시작하고, 사고팔 때마다 비용 0.15%를 뺀 결과입니다.</p>
+      <div className="stats">
+        <div><div className="n">5.43억 원</div><div className="l">개발 구간 (규칙을 정한 구간이라 실제보다 좋게 나온 숫자)</div></div>
+        <div><div className="n">1.65억 원</div><div className="l">검증 구간 (2021~2023)</div></div>
+        <div><div className="n">1.49억 원</div><div className="l">테스트 구간 (2024~2026). 같은 기간 코스피는 1.97억 원</div></div>
+      </div>
+      <ul className="ul">
+        <li><b>누수 시연</b> — 시계열 교차검증을 끄면 개발 구간 금액이 22.50억 원으로 부풀어 올랐습니다. 평가하는 해의 정답이 학습에 섞였기 때문이고, 이런 숫자는 쓰지 않았습니다.</li>
+        <li><b>해석</b> — 구간마다 강한 지표가 달랐습니다. 개발·검증 구간은 작은 회사가, 테스트 구간은 큰 회사와 수익성 높은 회사가 강했습니다. 시장 상황 16가지를 3년 창으로 밀어 가며 이 변화를 확인했습니다.</li>
+        <li><b>한계</b> — 고른 종목이 작은 회사에 몰렸습니다. 개발 구간 성과는 결과를 보고 고른 것이라 실제보다 좋게 나옵니다. 테스트 구간은 코스피보다 낮았습니다.</li>
+      </ul>
+
+      <h3>배운 점</h3>
+      <ul className="ul">
+        <li>학습 방법 하나만 틀려도 결과가 몇 배로 부풀 수 있다는 것을 직접 계산해 보고, 숫자보다 그 숫자가 나온 과정을 먼저 의심하게 됐습니다.</li>
+        <li>규칙을 먼저 동결하고 결과를 나중에 보는 것이, 좋은 결과를 골라 쓰고 싶은 마음을 막는 가장 확실한 방법이었습니다.</li>
+        <li>통과하지 못한 실험과 시장보다 낮았던 결과를 그대로 적는 것이 보고서를 더 믿을 수 있게 만든다는 것을 배웠습니다.</li>
+        <li>누가 실행해도 같은 숫자가 나오게 만드는 일(재현)이 분석만큼 손이 많이 간다는 것을 알게 됐습니다.</li>
+      </ul>
+
+      <h3>결과물</h3>
+      <div className="cards">
+        <div className="card"><div className="y">보고서</div><h3>최종 보고서 (54쪽)</h3><p>분석 과정, 결과, 해석, 한계를 모두 담았습니다.</p></div>
+        <div className="card"><div className="y">발표</div><h3>발표자료와 발표 대본</h3><p>12월 18일 최종 발표에 쓴 자료입니다.</p></div>
+        <div className="card wide"><div className="y">재현 노트북</div><h3>원자료부터 최종 결과까지 다시 계산하는 노트북</h3><p>자료 정리 → 변수 → 모델 학습 → 종목 선정 → 계좌 계산을 한 번에 실행합니다(Colab, 129분). 수업 제공 가격·재무 자료는 외부 사용이 제한돼 있어, 노트북과 데이터는 이 페이지에 싣지 않았습니다.</p></div>
+      </div>
+      <p className="note">보고서와 발표자료는 요청하시면 보내드립니다. ({profile.email})</p>
+
+      <h3>사용 도구</h3>
+      <p>Python, Google Colab, pandas, scikit-learn, OpenDART API, KRX, ECOS, 빅카인즈, AI(Claude, ChatGPT)</p>
+      <p className="note">코드 정리, 설명 글, 보고서·발표 초안에 AI를 활용했고, 모든 노트북은 직접 실행했으며 숫자는 실행 결과에서만 가져왔습니다.</p>
+    </div>
+  );
+}
+
+const PAGES = { home: Home, about: About, projects: Projects, research: Research, goals: Goals, awards: Awards, contact: Contact, valuation: Valuation };
 
 export default function App() {
   const [page, setPage] = useState(() => {
